@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Rainfall & Spring Monitoring - Arunachal</title>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    #map { height: 400px; }
+    #charts { display: flex; gap: 20px; }
+    canvas { width: 400px; height: 200px; }
+  </style>
+</head>
+<body>
+  <h2>Rainfall & Spring Discharge Dashboard - Arunachal Pradesh</h2>
+  <div id="map"></div>
+  <div id="charts">
+    <canvas id="rainChart"></canvas>
+    <canvas id="dischargeChart"></canvas>
+  </div>
+
+  <script>
+    // Leaflet Map
+    var map = L.map('map').setView([27.1, 93.6], 9); // Adjust center
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Example Rain Gauge
+    L.marker([27.2, 93.7]).addTo(map).bindPopup("Rain Gauge - Village A");
+    // Example Spring
+    L.marker([27.15, 93.65]).addTo(map).bindPopup("Spring Source - Village A");
+
+    // Example Rainfall Chart
+    new Chart(document.getElementById('rainChart'), {
+      type: 'bar',
+      data: {
+        labels: ["Aug 1", "Aug 2", "Aug 3", "Aug 4"],
+        datasets: [{
+          label: 'Rainfall (mm)',
+          data: [20, 55, 12, 0],
+          backgroundColor: 'blue'
+        }]
+      }
+    });
+
+    // Example Discharge Chart
+    new Chart(document.getElementById('dischargeChart'), {
+      type: 'line',
+      data: {
+        labels: ["Aug 1", "Aug 2", "Aug 3", "Aug 4"],
+        datasets: [{
+          label: 'Spring Discharge (L/min)',
+          data: [80, 90, 70, 60],
+          borderColor: 'green',
+          fill: false
+        }]
+      }
+    });
+  </script>
+</body>
+</html>
